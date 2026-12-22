@@ -61,9 +61,10 @@ java -jar qprotect-core-2.0.0.jar --config project.json
 If the CLI asks for an API key, copy it from [Profile Settings](https://qtechnologies.dev/dashboard#profile)
 and paste it at the prompt. In the GUI, [sign in](../desktop.md#sign-in-with-an-api-key),
 select the project and press **Run**.
-Check the client console for output publication and any backup path.
-After obfuscation completes, launch the protected output using your application's normal
-startup command and exercise its main features.
+
+Check the console to confirm that qProtect wrote the new output before you test it.
+Launch it the same way you launch the original. For a plugin or mod, check that the host
+discovers and loads it. For a multi-target project, test the full set of output JARs.
 
 Add further protections using [Transformer Settings](transformers.md). For frameworks,
 reflection, or externally called APIs, configure [exclusions](exclusions.md) for the names

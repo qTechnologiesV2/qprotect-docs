@@ -1,7 +1,7 @@
 # Transformer Settings
 
 [Configuration](README.md) · [Find a transformer](#find-a-transformer) ·
-[Selection rules](exclusions.md) · [Output budgets](../protection.md)
+[Selection rules](exclusions.md) · [Output size limit](project-settings.md#output-size-limit)
 
 This reference covers the 17 sections under `transformers` in the
 [2.0.0 default configuration](command-line.md#generate-defaults).
@@ -945,8 +945,9 @@ called once during initialization.
 
 ## Packer
 
-Use a single input. Check [framework entrypoints](../protection.md#framework-entrypoints-and-the-packer)
-before packaging a plugin or game mod.
+The Packer requires a single input. For an executable JAR, check the `Main-Class` entry
+in the manifest. For a plugin or mod, keep its loader metadata and add the matching
+platform API to `libraries`.
 
 **Use this to change how application classes are stored and loaded from the output archive.**
 The Packer puts eligible classes into an encrypted payload inside the archive and generates a

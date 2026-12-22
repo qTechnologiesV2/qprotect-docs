@@ -1,6 +1,6 @@
 # Project settings
 
-[Configuration](README.md) · [CLI overrides](command-line.md#run-a-project) · [Output budgets](../protection.md#compact-protection-and-size-budgets)
+[Configuration](README.md) · [CLI overrides](command-line.md#run-a-project) · [Output size limit](#output-size-limit)
 
 These settings belong at the top level of the project file. Transformer-specific settings
 live under `transformers`.
@@ -102,13 +102,28 @@ A full project can contain both passwords in plain text. Review it before sharin
 | `reportTransformerSizes` | `false` | Report raw and compressed class sizes before and after each transformer. Adds processing work. |
 | `maxOutputBytes` | `0` | Combined output archive byte limit. Zero disables the limit. |
 
-A size limit must be a nonnegative integer. If the completed archives exceed it, existing
-outputs are preserved. The limit applies to the combined outputs, rather than separately to
-each archive.
-
 Reuse a logged seed with the same inputs, configuration, and qProtect version to reproduce
 random choices. Native compilers, signing, and other external tools can introduce differences
 outside those random choices.
+
+### Output size limit
+
+To cap the combined size of all output archives at 20 MiB, set `maxOutputBytes` at the
+project root. For example, two outputs of 12 MiB and 9 MiB would exceed this limit.
+
+```json
+{
+  "maxOutputBytes": 20971520
+}
+```
+
+Use a nonnegative whole number of bytes. qProtect checks the total after signing and
+before replacing any archives. If the total exceeds the limit, the previous files stay
+in place. Set the limit to `0` to disable it.
+
+To find out which transformer increased class sizes, set `reportTransformerSizes` to
+`true`. The report measures classes only. Resources, ZIP headers and signatures also
+contribute to the final archive size.
 
 ## Extension settings
 

@@ -49,7 +49,7 @@ first connection error and the time it occurred when contacting support. Leave o
 
 Compilation, packaging and signing finish on your machine. Check the local console for
 compiler messages, missing tools, file permissions, signing problems or a
-[size limit](protection.md#compact-protection-and-size-budgets). An existing output may
+[size limit](configuration/project-settings.md#output-size-limit). An existing output may
 belong to an earlier run. Check its timestamp and any backup message.
 
 For a native build, confirm the selected platform matches the operating system and CPU of

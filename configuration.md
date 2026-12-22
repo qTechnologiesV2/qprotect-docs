@@ -49,6 +49,6 @@ before publishing the new archive. Further backups use the next available number
 also applies to APK and `.qmap` mapping outputs. Keep the matching archive and mapping file
 together when investigating a release.
 
-The [size budget](protection.md#compact-protection-and-size-budgets) is checked before
+The [output size limit](configuration/project-settings.md#output-size-limit) is checked before
 archives are replaced. Multiple destinations are published in sequence. Check each file if
 the run stops partway through publication.

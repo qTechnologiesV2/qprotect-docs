@@ -67,7 +67,6 @@ on your machine. Check the client console for the final result.
 | Keep names used by plugins, frameworks or reflection | [Selection rules](configuration/exclusions.md) |
 | Understand generated names | [Dictionaries](configuration/dictionaries.md) |
 | Look up a transformer and its options | [Transformer reference](configuration/transformers.md#find-a-transformer) |
-| Test a release and check its size | [Packaging](protection.md) |
 | Resolve an error or prepare a support report | [Troubleshooting](troubleshooting.md) |
 
 See the [configuration index](configuration/README.md) for all project keys.
