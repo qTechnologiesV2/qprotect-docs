@@ -7,22 +7,28 @@ setting tells qProtect which Java classes to resolve for your application.
 
 ## Set up a working directory
 
-Put `qprotect-core-2.0.0.jar`, your input JAR and [example-project.json](example-project.json)
-in one directory. Rename the example to `project.json`. Run the commands below from that
-directory so the relative paths resolve consistently.
-
-**Desktop.** Put `qprotect-gui-2.0.0.jar` beside the core JAR. Run
-`java -jar qprotect-gui-2.0.0.jar` without arguments and import `project.json`. For a new
-project, choose both files under **Input / Output**. The empty inputs are intentional.
-Use **Save project** to keep an imported project in the [project picker](command-line.md#application-data).
-
-**CLI.** The short example below is sufficient. For a reference containing every default, run
-`java -jar qprotect-core-2.0.0.jar --save-default-config` in a scratch directory with the core JAR.
-This writes `default-config.json` with sample targets, library paths and selection rules.
+Put `qprotect-core-2.0.0.jar` and your input JAR in one directory. Run the commands
+below from that directory so the relative paths resolve consistently.
 
 ## A first project
 
-Save this as `project.json`:
+Download [example-project.json](example-project.json) and save it as `project.json`.
+It contains the full qProtect 2.0.0 defaults. You can also [generate the same settings](command-line.md#generate-defaults)
+with your installed version.
+
+1. Replace `input.jar` and `output.jar` in `targets` with your own paths.
+2. Set `runtime.java` to the Java version your application uses. The default is `8`.
+3. Replace the sample Windows paths in `libraries` with your dependency JARs or directories.
+   Use `[]` if you have no external dependencies.
+4. Replace or clear the `com.example` rules in `exclusions` and `inclusions` at the project
+   root and in the transformers you plan to use.
+5. All 17 transformers start disabled. To try string encryption, set `enabled` and
+   `aesEncryption` to `true` under `transformers.strings`.
+
+### Short example
+
+For a Java 21 JAR without external dependencies, you can also save this shorter project
+as `project.json`. It enables AES string encryption.
 
 ```json
 {
@@ -45,22 +51,23 @@ Save this as `project.json`:
 }
 ```
 
-Change `application.jar` to your input file and choose the output filename. Set `runtime.java`
-to the Java runtime used to resolve your application's classes. Add dependency JARs or their
-containing directories to `libraries` when your application references external code.
-
-This example enables AES string encryption. Missing transformer sections remain disabled.
-It is also available as [example-project.json](example-project.json).
+Replace `application.jar` with your input filename and choose a separate output path.
 
 ## Run the project
+
+**Desktop.** Put `qprotect-gui-2.0.0.jar` beside the core JAR and launch it with
+`java -jar qprotect-gui-2.0.0.jar`. [Sign in](../desktop.md#sign-in-with-an-api-key),
+choose **Project → Import project…**, open `project.json` and press **Run**.
+Use **Save project** to keep it in the [project picker](command-line.md#application-data).
+
+**Command line.** Run the following command from the project directory.
 
 ```sh
 java -jar qprotect-core-2.0.0.jar --config project.json
 ```
 
 If the CLI asks for an API key, copy it from [Profile Settings](https://qtechnologies.dev/dashboard#profile)
-and paste it at the prompt. In the GUI, [sign in](../desktop.md#sign-in-with-an-api-key),
-select the project and press **Run**.
+and paste it at the prompt.
 
 Check the console to confirm that qProtect wrote the new output before you test it.
 Launch it the same way you launch the original. For a plugin or mod, check that the host

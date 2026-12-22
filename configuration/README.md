@@ -19,8 +19,9 @@ to qProtect 2.0.0, use [conversion and update](../configuration.md#quick-start).
 | [Templates](templates.md) | Reuse protection settings across projects. |
 | [Command Line](command-line.md) | Run projects, override paths, generate defaults, and update configuration files. |
 
-[Download the example project](example-project.json) and replace its input and output paths
-with your own. It enables AES string encryption; other protections remain disabled.
+[Download the full 2.0.0 default configuration](example-project.json) to see all 17 transformer
+sections. Each starts disabled. The [first project guide](getting-started.md#a-first-project)
+shows which sample values to replace and how to enable string encryption.
 
 ## Which file should I use?
 

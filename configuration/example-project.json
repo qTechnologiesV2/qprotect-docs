@@ -1,21 +1,155 @@
 {
   "schemaVersion": 1,
   "targets": [
-    {
-      "input": "application.jar",
-      "output": "application-protected.jar"
-    }
+    {"input": "input.jar", "output": "output.jar"}
   ],
   "runtime": {
-    "java": 21
+    "java": 8,
+    "android": 0
   },
-  "libraries": [],
-  "exclusions": [],
-  "inclusions": [],
+  "reportTransformerSizes": false,
+  "maxOutputBytes": 0,
+  "signing": {
+    "enabled": false,
+    "keystorePath": "",
+    "keystorePassword": "",
+    "keyAlias": "",
+    "keyPassword": ""
+  },
+  "dictionary": "lowercase",
+  "customDictionaryPath": "dictionary.txt",
+  "minimumDictionaryLength": 1,
+  "libraries": [
+    "C:\\Users\\brownie\\Desktop\\myLib.jar",
+    "C:\\Users\\brownie\\Desktop\\qprotect-lib"
+  ],
+  "exclusions": ["com.example.MyTestClass"],
+  "inclusions": ["com.example.IncludedClass"],
   "transformers": {
+    "annotationEncryption": {
+      "enabled": false,
+      "exclusions": [],
+      "inclusions": []
+    },
     "strings": {
-      "enabled": true,
-      "aesEncryption": true,
+      "enabled": false,
+      "splitStrings": false,
+      "aesEncryption": false,
+      "polymorphicEncryption": false,
+      "poolEncryption": false,
+      "polymorphicCount": 5,
+      "exclusions": ["com.example.MyTestClass"],
+      "inclusions": ["com.example.IncludedClass"]
+    },
+    "numbers": {
+      "enabled": false,
+      "encryptNumbers": false,
+      "poolNumbers": false,
+      "arithmetic": false,
+      "compactProtection": true,
+      "maxNumberGrowthBytes": 256,
+      "maxArithmeticGrowthBytes": 512,
+      "exclusions": ["com.example.MyTestClass"],
+      "inclusions": ["com.example.IncludedClass"]
+    },
+    "locals": {
+      "enabled": false,
+      "exclusions": ["com.example.MyTestClass"],
+      "inclusions": ["com.example.IncludedClass"]
+    },
+    "references": {
+      "enabled": false,
+      "referenceOptions": [],
+      "maximumJunkArguments": 3,
+      "maximumStringLength": 6,
+      "exclusions": ["com.example.MyTestClass"],
+      "inclusions": ["com.example.IncludedClass"]
+    },
+    "flow": {
+      "enabled": false,
+      "replaceSystemExit": false,
+      "flattening": false,
+      "costAwareDispatch": true,
+      "variableTransformer": false,
+      "blockSplitter": false,
+      "enhancedGoto": false,
+      "exceptionRange": false,
+      "conditionMutator": false,
+      "lvtScrambler": false,
+      "exceptionBouncer": false,
+      "exclusions": ["com.example.MyTestClass"],
+      "inclusions": ["com.example.IncludedClass"]
+    },
+    "renamer": {
+      "enabled": false,
+      "dumpMappings": false,
+      "packageMode": "RENAME",
+      "renameOptions": [],
+      "packageName": "qprotect",
+      "exclusions": ["com.example.MyTestClass"],
+      "inclusions": ["com.example.IncludedClass"]
+    },
+    "debugStripper": {
+      "enabled": false,
+      "stripOptions": [],
+      "exclusions": ["com.example.MyTestClass"],
+      "inclusions": ["com.example.IncludedClass"]
+    },
+    "shuffle": {
+      "enabled": false,
+      "exclusions": ["com.example.MyTestClass"],
+      "inclusions": ["com.example.IncludedClass"]
+    },
+    "accessMutator": {
+      "enabled": false,
+      "exclusions": ["com.example.MyTestClass"],
+      "inclusions": ["com.example.IncludedClass"]
+    },
+    "inliner": {
+      "enabled": false,
+      "maxPasses": 2,
+      "maxInlineInstructions": 100,
+      "exclusions": ["com.example.MyTestClass"],
+      "inclusions": ["com.example.IncludedClass"]
+    },
+    "parameterObfuscation": {
+      "enabled": false,
+      "exclusions": ["com.example.MyTestClass"],
+      "inclusions": ["com.example.IncludedClass"]
+    },
+    "returnValueObfuscation": {
+      "enabled": false,
+      "exclusions": ["com.example.MyTestClass"],
+      "inclusions": ["com.example.IncludedClass"]
+    },
+    "callGraphFlattening": {
+      "enabled": false,
+      "exclusions": [],
+      "inclusions": []
+    },
+    "virtualizer": {
+      "enabled": false,
+      "antiDebug": true,
+      "classIntegrity": true,
+      "platforms": [
+        "LINUX_X86_64", "LINUX_AARCH64", "WINDOWS_X86_64",
+        "WINDOWS_AARCH64", "MACOS_X86_64", "MACOS_AARCH64"
+      ],
+      "runnerClassName": "dev.mdma.qprotect.runtime.VM",
+      "vmProtect": false,
+      "vmProtectConPath": "",
+      "exclusions": ["com.example.MyTestClass"],
+      "inclusions": ["com.example.IncludedClass"]
+    },
+    "typeObfuscation": {
+      "enabled": false,
+      "exclusions": [],
+      "inclusions": []
+    },
+    "packer": {
+      "enabled": false,
+      "payloadName": ".PROTECTED",
+      "entryPoint": "",
       "exclusions": [],
       "inclusions": []
     }

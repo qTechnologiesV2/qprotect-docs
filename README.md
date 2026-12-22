@@ -35,18 +35,18 @@ java -jar qprotect-gui-2.0.0.jar
 Copy your API key from [Profile Settings](https://qtechnologies.dev/dashboard#profile),
 paste it into qProtect and click **Sign in**. [See the sign-in screenshots](desktop.md#sign-in-with-an-api-key).
 
+Create a project or import the [full default configuration](configuration/example-project.json).
 Under **General Settings → Input / Output**, choose the input and a different output path.
-Check **Libraries** for missing dependencies. Enable the settings you want or import the
-[example project](configuration/example-project.json). Select **Run** and test the resulting
-archive in the same environment as the original.
+Check **Libraries** and **Exclusions** for sample entries. All transformers start disabled.
+Enable the protections you want, select **Run** and test the output in its usual environment.
 
 [![qProtect desktop showing an example project with separate input and output files](assets/desktop-project.png)](desktop.md#set-up-a-project)
 
 ### Prefer the command line?
 
-Save the [example](configuration/example-project.json) as `project.json` next to the core JAR.
-It assumes a Java 21 application with no external libraries. Adjust [project settings](configuration/project-settings.md)
-for your application. From that directory, run the following command with your own input filename.
+Save the [full default configuration](configuration/example-project.json) as `project.json`
+next to the core JAR. [Adjust the sample settings](configuration/getting-started.md#a-first-project)
+and enable a transformer. Run this command with your own filenames.
 
 ```sh
 java -jar qprotect-core-2.0.0.jar --config project.json --input application.jar --output application-protected.jar

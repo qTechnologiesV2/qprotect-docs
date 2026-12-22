@@ -4,7 +4,7 @@
 
 ## Quick start
 
-For a new project, use [the example](configuration/example-project.json) or create one
+For a new project, use the [full default configuration](configuration/example-project.json) or create one
 in the [desktop app](desktop.md). Existing projects can be opened as JSON or legacy TOML.
 The release number is **2.0.0**. Leave `schemaVersion` at `1`.
 
