@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "targets": [
+    {
+      "input": "application.jar",
+      "output": "application-protected.jar"
+    }
+  ],
+  "runtime": {
+    "java": 21
+  },
+  "libraries": [],
+  "exclusions": [],
+  "inclusions": [],
+  "transformers": {
+    "strings": {
+      "enabled": true,
+      "aesEncryption": true,
+      "exclusions": [],
+      "inclusions": []
+    }
+  }
+}
