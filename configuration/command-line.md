@@ -17,7 +17,7 @@ java -jar qprotect-core-2.0.0.jar --config project.json
 | `-i`, `--input FILE` | Replace the input list. Repeat once per input. |
 | `-o`, `--output FILE` | Replace the output list. Repeat in matching order. |
 | `-p`, `--import-pom FILE` | Resolve Maven dependencies and add the resulting JARs to this run's libraries. |
-| `--seed NUMBER` | Override the project seed with a signed 64-bit integer. |
+| `-s`, `--seed NUMBER` | Override the project seed with a signed 64-bit integer. |
 | `-k`, `--api-key KEY` | Supply and save an API key. The CLI otherwise uses a saved key or prompts. |
 | `-l`, `--use-local-dir` | Use `./qProtect/` for application data. |
 
@@ -40,8 +40,9 @@ java -jar qprotect-core-2.0.0.jar -c project.json -i first.jar -o first-protecte
 java -jar qprotect-core-2.0.0.jar --save-default-config
 ```
 
-`-s` is the short form. This writes `default-config.json` in the working directory and can
-replace a file with that name. Review the [example values](getting-started.md) before use.
+Use uppercase `-S` for `--save-default-config`. This writes `default-config.json` in the
+working directory and can replace a file with that name. The [full example](example-project.json)
+contains the same settings. [Replace the sample values](getting-started.md#a-first-project) before use.
 
 ## Update a project
 
@@ -56,8 +57,11 @@ and `[]` survive. Convert TOML first. Keep a copy to review the changes.
 ## Override the random seed
 
 ```sh
-java -jar qprotect-core-2.0.0.jar --config project.json --seed 12345
+java -jar qprotect-core-2.0.0.jar --config project.json -s 12345
 ```
+
+Lowercase `-s 12345` is equivalent to `--seed 12345`. If your build lists `-s` under
+`--save-default-config`, use the long options until you update.
 
 If neither the flag nor the project sets a seed, the client logs a generated one. Record
 it with the input, libraries and version when [reporting a failure](../troubleshooting.md).
