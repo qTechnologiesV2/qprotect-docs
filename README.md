@@ -41,7 +41,7 @@ on your machine. Check the client console for the final result.
 | --- | --- |
 | Save, import or export a project | [Desktop workflow](desktop.md) |
 | Configure inputs, libraries, Android signing or Java runtimes | [Project settings](configuration/project-settings.md) |
-| Update JSON or convert legacy TOML | [Migration and editor support](configuration.md) |
+| Update JSON or convert legacy TOML | [Configuration and migration](configuration.md) |
 | Reuse settings between projects | [Templates](configuration/templates.md) |
 | Keep names used by plugins, frameworks or reflection | [Selection rules](configuration/exclusions.md) |
 | Understand generated names | [Dictionaries](configuration/dictionaries.md) |
@@ -50,5 +50,3 @@ on your machine. Check the client console for the final result.
 | Resolve an error or prepare a support report | [Troubleshooting](troubleshooting.md) |
 
 See the [configuration index](configuration/README.md) for all project keys.
-The [project schema](configuration.schema.json) and [template schema](template.schema.json)
-use configuration format `1` with qProtect 2.0.0.

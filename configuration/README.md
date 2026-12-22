@@ -1,6 +1,6 @@
 # Configuration
 
-[Home](../README.md) · [Desktop](../desktop.md) · [Migration and schemas](../configuration.md) · [Troubleshooting](../troubleshooting.md)
+[Home](../README.md) · [Desktop](../desktop.md) · [Migration](../configuration.md) · [Troubleshooting](../troubleshooting.md)
 
 qProtect projects use JSON configuration files. A project defines the archives to process,
 their dependencies, the protections to enable, and the classes or members to exclude.

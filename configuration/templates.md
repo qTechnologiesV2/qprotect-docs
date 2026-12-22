@@ -1,6 +1,6 @@
 # Templates
 
-[Configuration](README.md) · [Template schema](../template.schema.json) · [GUI storage](command-line.md#application-data)
+[Configuration](README.md) · [GUI storage](command-line.md#application-data)
 
 Templates reuse protection settings across projects. A template is a partial JSON configuration:
 it changes only the settings supplied in the template. Apply it from the GUI's **Templates** page.

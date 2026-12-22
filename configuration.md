@@ -42,26 +42,6 @@ Loading a file alone leaves it unchanged. The reader accepts line and block comm
 Use double quotes, real JSON booleans and whole numbers for integer settings. Remove
 trailing commas, duplicate keys and `null` values.
 
-## Editor support
-
-Download [configuration.schema.json](configuration.schema.json) and
-[template.schema.json](template.schema.json) into the same folder. The template schema
-references the project schema. For example, with both files in a `schemas` folder in your
-workspace, add these associations to VS Code workspace settings.
-
-```json
-{
-  "json.schemas": [
-    {"fileMatch": ["project.json"], "url": "./schemas/configuration.schema.json"},
-    {"fileMatch": ["template.json"], "url": "./schemas/template.schema.json"}
-  ]
-}
-```
-
-Set the association in the editor. An extra `$schema` field inside the project itself
-is rejected as an unknown project option. Editor validation can check property names
-and types. qProtect still checks files, runtimes and option compatibility when it runs.
-
 ## Output backups
 
 If `application.jar` already exists, qProtect moves it to `application.jar-BACKUP.1`
