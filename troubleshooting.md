@@ -12,6 +12,7 @@ qProtect skipped earlier. The last completed step may be unrelated to the error.
 | The GUI cannot find the core | Put `qprotect-core-2.0.0.jar` beside `qprotect-gui-2.0.0.jar` and keep both filenames unchanged. |
 | The GUI displays command-line help | Start the GUI JAR without arguments. |
 | Unsupported Java version | Check `java -version` in the same terminal. Use a 64-bit JDK 21. Changing `runtime.java` only changes the classpath used for your application. |
+| qProtect rejects my API key | [Copy the current key](desktop.md#sign-in-with-an-api-key) from your profile and try again. Regenerating a key invalidates the previous one. |
 | A saved project is missing | Check the [application data folder](configuration/command-line.md#application-data). After importing a file, choose **Save project** to add it to the picker. |
 
 ## Input files and dependencies
@@ -32,6 +33,11 @@ multiple versions. Keep dependencies required by your application.
 stops, include the first error and any `Caused by` lines as well.
 
 ## Connection and job status
+
+**“Obfuscation is currently unavailable because the backend is disconnected.”**
+The app has no active connection to the service. Save your project, check your internet
+connection and reopen qProtect. If the banner stays red after you sign in, include the
+first connection error and the time it occurred when contacting support. Leave out your API key.
 
 - If the service requests a newer client, update the core and desktop app together.
 - If the worker connection drops, allow up to 30 seconds for the client to reconnect.

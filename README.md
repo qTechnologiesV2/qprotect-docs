@@ -32,10 +32,15 @@ folder and keep both filenames unchanged.
 java -jar qprotect-gui-2.0.0.jar
 ```
 
+Copy your API key from [Profile Settings](https://qtechnologies.dev/dashboard#profile),
+paste it into qProtect and click **Sign in**. [See the sign-in screenshots](desktop.md#sign-in-with-an-api-key).
+
 Under **General Settings → Input / Output**, choose the input and a different output path.
 Check **Libraries** for missing dependencies. Enable the settings you want or import the
 [example project](configuration/example-project.json). Select **Run** and test the resulting
 archive in the same environment as the original.
+
+[![qProtect desktop showing an example project with separate input and output files](assets/desktop-project.png)](desktop.md#set-up-a-project)
 
 ### Prefer the command line?
 

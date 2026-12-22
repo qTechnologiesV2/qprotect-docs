@@ -58,7 +58,9 @@ It is also available as [example-project.json](example-project.json).
 java -jar qprotect-core-2.0.0.jar --config project.json
 ```
 
-The CLI asks for an API key on first use. In the GUI, select the project and press **Run**.
+If the CLI asks for an API key, copy it from [Profile Settings](https://qtechnologies.dev/dashboard#profile)
+and paste it at the prompt. In the GUI, [sign in](../desktop.md#sign-in-with-an-api-key),
+select the project and press **Run**.
 Check the client console for output publication and any backup path.
 After obfuscation completes, launch the protected output using your application's normal
 startup command and exercise its main features.

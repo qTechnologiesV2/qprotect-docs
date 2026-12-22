@@ -21,8 +21,10 @@ java -jar qprotect-core-2.0.0.jar --config project.json
 | `-k`, `--api-key KEY` | Supply and save an API key. The CLI otherwise uses a saved key or prompts. |
 | `-l`, `--use-local-dir` | Use `./qProtect/` for application data. |
 
-The CLI saves the resolved key, including a key passed on the command line. Prefer the
-prompt to avoid leaving it in shell history. Keep application data out of source control.
+If prompted, copy the key from [Profile Settings](https://qtechnologies.dev/dashboard#profile)
+using the [blue clipboard button](../desktop.md#sign-in-with-an-api-key) and paste it at the prompt.
+The CLI saves the key. Using the prompt keeps it out of shell history. Keep application data
+out of source control.
 
 Each path flag replaces **its own list**. With only `--input`, the configured output list
 still applies. Both lists must end up the same length. For example, to replace both pairs in
