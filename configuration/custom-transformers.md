@@ -7,10 +7,8 @@ settings panel, save its options with the project and use the same configuration
 
 > **Build requirement**
 >
-> This guide uses the **2.0.0 API with local add-on support**. Some builds with the same version
-> number predate this feature. Run `jar tf qprotect-core-2.0.0.jar` and look for
-> `dev/mdma/qprotect/api/transformer/TransformerScope.class`. Use the matching GUI and core.
-> If that class is missing, update both before trying the example.
+> Use matching qProtect 2.0.0 core and GUI builds with local add-on support. The example
+> uses the 2.0.0 API from [qTechnologies Nexus](https://nexus.qtechnologies.dev/#browse/welcome).
 
 ## Install a JAR
 
@@ -44,26 +42,21 @@ learn the API. For string encryption, see [Transformer Settings](transformers.md
 
 ### Build the add-on
 
-Use a **JDK 21** installation. [Download the docs ZIP](https://github.com/qTechnologiesV2/qprotect-docs/archive/refs/heads/main.zip)
-and extract it, or clone the docs repository. Open a terminal in `examples/base64-strings`.
-Run all the commands below from that folder.
-
-**With the qProtect client JAR**, place a copy of `qprotect-core-2.0.0.jar` in this folder.
-These commands use the public API classes on the compiler classpath and package only the
-example classes and service file.
+Use **JDK 21** and **Maven**. [Download the docs ZIP](https://github.com/qTechnologiesV2/qprotect-docs/archive/refs/heads/main.zip)
+or clone the docs repository. Open a terminal in `examples/base64-strings` and run the
+following commands from that folder.
 
 ```shell
-javac -proc:none --release 21 -encoding UTF-8 -cp qprotect-core-2.0.0.jar -d classes src/main/java/dev/qtechnologies/example/Base64Addon.java src/main/java/dev/qtechnologies/example/Base64Strings.java
-jar --create --file base64-strings.jar -C classes . -C src/main/resources META-INF
-jar tf base64-strings.jar
+mvn package
+jar tf target/base64-strings-1.0.0.jar
 ```
 
-**With Maven**, if your Maven repository supplies the matching `dev.mdma.qprotect:qprotect-api:2.0.0`
-and its dependencies, run `mvn package` instead. The [example POM](../examples/base64-strings/pom.xml)
-uses `provided` scope because qProtect supplies the API at runtime. The resulting JAR is
-`target/base64-strings-1.0.0.jar`.
+The [example POM](../examples/base64-strings/pom.xml) points Maven to qTechnologies Nexus
+for `dev.mdma.qprotect:qprotect-api:2.0.0`. You only need the API to compile the add-on.
+The core JAR is needed when you run qProtect.
 
-[Install](#install-a-jar) **one** of the two JARs. The panel is called **Base64 Strings**.
+[Install](#install-a-jar) `target/base64-strings-1.0.0.jar` and restart qProtect.
+The panel is called **Base64 Strings**.
 
 ### Run the demo
 
@@ -101,10 +94,10 @@ input and output paths. If you started the GUI elsewhere, select `demo/input.jar
 check **Minimum length** and the exclusion for `plain()`, then select **Run**.
 
 **Command line** — Use the normal [CLI sign-in](command-line.md) and run the same project.
-Adjust the path to the core JAR if you used Maven.
+Replace `/path/to` with the directory containing your qProtect core JAR.
 
 ```shell
-java -jar qprotect-core-2.0.0.jar -c demo/defaults.json
+java -jar "/path/to/qprotect-core-2.0.0.jar" -c demo/defaults.json
 ```
 
 ### Verify the result
@@ -128,18 +121,28 @@ still loads `This line stays plain.` directly.
 ## Java API
 
 To write your own transformer, start with the example's two Java files and one service file.
-Use your own package and stable IDs. If you have the matching API in your Maven repository,
-add this dependency to your project's `pom.xml`.
+Use your own package and stable IDs. In an existing Maven project, merge these entries
+into the `<repositories>` and `<dependencies>` sections of your `pom.xml`.
 
 ```xml
-<dependency>
-  <groupId>dev.mdma.qprotect</groupId>
-  <artifactId>qprotect-api</artifactId>
-  <version>2.0.0</version>
-  <scope>provided</scope>
-</dependency>
+<repositories>
+    <repository>
+        <id>qtechnologies-public</id>
+        <url>https://nexus.qtechnologies.dev/repository/maven-public/</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>dev.mdma.qprotect</groupId>
+        <artifactId>qprotect-api</artifactId>
+        <version>2.0.0</version>
+        <scope>provided</scope>
+    </dependency>
+</dependencies>
 ```
 
+The `provided` scope makes the API available at compile time. qProtect supplies it at runtime.
 Keep qProtect and its bundled libraries out of the add-on JAR. Your provider's `apiVersion`
 must match the host's major API version and cannot be newer than the host. An older API
 within the same major version can load with a warning.
