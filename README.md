@@ -66,6 +66,7 @@ Paste your API key if prompted. You can also use a project exported from the des
 | [First project](configuration/getting-started.md) | Configure and test your first JAR. |
 | [Project settings](configuration/project-settings.md) | Set up multiple inputs, libraries, Java runtimes and Android signing. |
 | [Transformers](configuration/transformers.md#find-a-transformer) | Compare protections and find options for each transformer. |
+| [Custom transformers](configuration/custom-transformers.md) | Build and install a local add-on with the Java API. |
 | [Exclusions and inclusions](configuration/exclusions.md) | Keep names that frameworks, plugins or reflection depend on. |
 | [Dictionaries](configuration/dictionaries.md) | Choose how qProtect generates names. |
 | [Templates](configuration/templates.md) | Reuse settings across projects. |

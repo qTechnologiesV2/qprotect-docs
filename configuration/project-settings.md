@@ -127,6 +127,7 @@ contribute to the final archive size.
 
 ## Extension settings
 
-`customConfiguration` contains extension-defined sections keyed by their property container IDs.
-The extension supplies the available options and validates them when loaded. Follow that
-extension's documentation for its configuration keys.
+Each local add-on stores its settings under `customConfiguration` using its property container
+ID. For example, Base64 Strings reads `minimumLength` from the object named `"example.base64"`.
+Keep the dot in the key. See [Custom transformers](custom-transformers.md#run-the-demo)
+for a complete project and instructions for installing the JAR.

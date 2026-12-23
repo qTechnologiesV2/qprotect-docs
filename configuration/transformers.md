@@ -9,6 +9,8 @@ Each section has an `enabled` switch. All start disabled. Some sections also req
 of operations. Look up the JSON key in the [section table](#find-a-transformer) and check
 the defaults before copying an example into an existing project.
 
+For local add-ons and the Java API, see [Custom transformers](custom-transformers.md).
+
 ## Where to put the settings
 
 Transformer sections go inside the top-level `transformers` object in your project file.

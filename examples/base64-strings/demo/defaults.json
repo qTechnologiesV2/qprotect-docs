@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "targets": [{"input": "demo/input.jar", "output": "demo/output.jar"}],
+  "runtime": {"java": 21, "android": 0},
+  "customConfiguration": {
+    "example.base64": {
+      "enabled": true,
+      "minimumLength": 1,
+      "exclusions": ["SampleApp#plain()Ljava/lang/String;"],
+      "inclusions": []
+    }
+  }
+}

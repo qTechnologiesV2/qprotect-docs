@@ -1,0 +1,6 @@
+/target/
+/classes/
+/demo/*.jar
+/demo/classes/
+/*.jar
+/qProtect/
