@@ -506,7 +506,7 @@ Combining passes can add branches, calculations, storage operations, and code si
 parts of your application that run frequently instead of assuming that selecting more switches
 has no cost.
 
-Flow supports per-class and per-method `@TransformerOptions` overrides. The parent Flow section
+Flow supports [`@TransformerOptions` on classes, methods, and constructors](annotations.md#override-control-flow-options). The parent Flow section
 must remain enabled, and normal exclusion rules still apply. You can also choose methods directly
 in the class browser without writing Java annotations.
 
@@ -796,6 +796,8 @@ may therefore show little visible difference even though their stored order chan
 If code inspects declarations and relies on their order, keep those classes excluded.
 
 ## Annotation Encryption
+
+For `@Include`, `@Exclude`, and `@TransformerOptions`, see [Java annotations](annotations.md).
 
 **Use this to protect supported values attached to annotations that your own processed code reads.**
 An annotation stores information on a class, method, or field. For example, an annotation might

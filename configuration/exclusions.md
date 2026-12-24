@@ -97,6 +97,10 @@ own scopes. Call graph flattening has an independent section and enable switch.
 
 ## Annotation patterns
 
+To mark targets in Java source with `@Include` or `@Exclude`, see
+[Java annotations](annotations.md). The patterns below let you use annotations that
+are already present in your application.
+
 Prefix an annotation type with `@` to match directly annotated classes or members. Patterns such
 as `@com.example.*`, `@com.example.**`, and `@**` are supported. An annotation must be retained
 in bytecode with `CLASS` or `RUNTIME` retention. Source-only annotations cannot match.
@@ -120,7 +124,7 @@ Matching does not inspect inherited annotations, meta-annotations, or annotation
 
 ## Rule precedence
 
-1. Explicit qProtect `@Include` and `@Exclude` annotations take precedence over configured patterns.
+1. [Explicit qProtect annotations](annotations.md#which-rule-wins) take precedence over configured patterns.
 2. Matching transformer-specific rules override global rules.
 3. Within a scope, a matching member selector or member annotation takes precedence over class rules.
 4. Within the same target and scope, the more specific rule wins. An equally specific inclusion wins a tie.

@@ -68,6 +68,7 @@ Paste your API key if prompted. You can also use a project exported from the des
 | [Transformers](configuration/transformers.md#find-a-transformer) | Compare protections and find options for each transformer. |
 | [Custom transformers](configuration/custom-transformers.md) | Build and install a local add-on with the Java API. |
 | [Exclusions and inclusions](configuration/exclusions.md) | Keep names that frameworks, plugins or reflection depend on. |
+| [Java annotations](configuration/annotations.md) | Use `@Include`, `@Exclude`, and `@TransformerOptions` in your source code. |
 | [Dictionaries](configuration/dictionaries.md) | Choose how qProtect generates names. |
 | [Templates](configuration/templates.md) | Reuse settings across projects. |
 | [Migration](configuration.md) | Update JSON projects or convert legacy TOML files. |
