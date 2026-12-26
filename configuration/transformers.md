@@ -179,9 +179,27 @@ before using this example.
 | `FIELDS` | Field names, such as `balance`. |
 | `METHODS` | Eligible method names, such as `calculateBalance`. |
 | `LOCAL_VARIABLES` | Local-variable names in available debug metadata. |
+| `PARAMETER_NAMES` | Existing method and constructor parameter names visible through Java reflection. |
 
 `renameOptions` defaults to `[]`. With an empty list, no rename categories are selected, even
 if `enabled` is `true`.
+
+### Parameter names and reflection
+
+`javac -parameters` stores parameter names in the `MethodParameters` attribute, even when
+debug information is disabled. Select `PARAMETER_NAMES` to change those names. This option
+leaves parameter types, order, flags, and annotations intact. It preserves unnamed and mandated
+parameters. Synthetic parameters keep their names except for javac's captured variables
+(`val$…`) when `FIELDS` also renames the corresponding field. A record's canonical constructor
+continues to follow its component names.
+
+Select both `PARAMETER_NAMES` and `LOCAL_VARIABLES` to use the same generated name for a
+parameter and its matching debug entry. Each option alone changes only its own metadata.
+
+**Check callers that rely on parameter names.** A framework that binds request fields or
+constructor arguments using `Parameter.getName()` will see the new names. Exclude the affected
+methods or constructors, or leave `PARAMETER_NAMES` off. Names stored in annotations are
+preserved, so a reference to a parameter by name inside an annotation can also require an exclusion.
 
 ### Package and mapping settings
 
@@ -684,6 +702,7 @@ Several settings mention variables, but they perform different operations:
 | `flow.variableTransformer` | Rewrites eligible local values to use an `Object[]` array. |
 | `flow.lvtScrambler` | Masks eligible integer locals on storage and unmasks them when read. |
 | Renamer's `LOCAL_VARIABLES` | Changes local-variable names in available debug metadata. |
+| Renamer's `PARAMETER_NAMES` | Changes parameter names read by Java reflection. |
 
 Changing a debug name does not perform any of the storage transformations in the first three
 rows. Removing local-variable debug tables with Debug Stripper can remove that name metadata
