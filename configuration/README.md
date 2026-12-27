@@ -7,7 +7,7 @@ their dependencies, the protections to enable, and the classes or members to exc
 The GUI and command line use the same configuration format.
 
 For a first run, start with [Getting started](getting-started.md). To move an existing project
-to qProtect 2.0.0, use [conversion and update](../configuration.md#quick-start).
+to qProtect 2.0.1, use [conversion and update](../configuration.md#quick-start).
 
 | Page | What it covers |
 | --- | --- |
@@ -21,7 +21,7 @@ to qProtect 2.0.0, use [conversion and update](../configuration.md#quick-start).
 | [Templates](templates.md) | Reuse protection settings across projects. |
 | [Command Line](command-line.md) | Run projects, override paths, generate defaults, and update configuration files. |
 
-[Download the full 2.0.0 default configuration](example-project.json) to see all 17 transformer
+[Download the full 2.0.1 default configuration](example-project.json) to see all 17 transformer
 sections. Each starts disabled. The [first project guide](getting-started.md#a-first-project)
 shows which sample values to replace and how to enable string encryption.
 

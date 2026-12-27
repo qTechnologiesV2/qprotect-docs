@@ -4,7 +4,7 @@
 [Selection rules](exclusions.md) · [Output size limit](project-settings.md#output-size-limit)
 
 This reference covers the 17 sections under `transformers` in the
-[2.0.0 default configuration](command-line.md#generate-defaults).
+[2.0.1 default configuration](command-line.md#generate-defaults).
 Each section has an `enabled` switch. All start disabled. Some sections also require a choice
 of operations. Look up the JSON key in the [section table](#find-a-transformer) and check
 the defaults before copying an example into an existing project.

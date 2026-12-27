@@ -4,8 +4,8 @@
 
 ## Open the app
 
-Keep `qprotect-core-2.0.0.jar` and `qprotect-gui-2.0.0.jar` together. From their folder, run
-`java -jar qprotect-gui-2.0.0.jar` without arguments. Supplying arguments opens the CLI path.
+Keep `qprotect-core-2.0.1.jar` and `qprotect-gui-2.0.1.jar` together. From their folder, run
+`java -jar qprotect-gui-2.0.1.jar` without arguments. Supplying arguments opens the CLI path.
 
 Use a 64-bit JDK 21. The GUI includes JavaFX for Windows x64, Linux x64 and ARM64, and
 macOS Intel and Apple Silicon. Linux also needs a graphical desktop with GTK.

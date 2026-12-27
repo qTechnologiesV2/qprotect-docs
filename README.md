@@ -2,7 +2,7 @@
   <img src="assets/qprotect.png" width="92" height="92" alt="qProtect">
 </p>
 
-<h1 align="center">qProtect 2.0.0</h1>
+<h1 align="center">qProtect 2.0.1</h1>
 
 <p align="center">
   Protect Java and Android applications from the desktop or command line.
@@ -26,11 +26,11 @@ using the blue clipboard button. [See the sign-in screenshots →](desktop.md#si
 
 ### Desktop
 
-Place `qprotect-core-2.0.0.jar` and `qprotect-gui-2.0.0.jar` in the same folder.
+Place `qprotect-core-2.0.1.jar` and `qprotect-gui-2.0.1.jar` in the same folder.
 Keep both filenames unchanged and run this command from that folder.
 
 ```sh
-java -jar qprotect-gui-2.0.0.jar
+java -jar qprotect-gui-2.0.1.jar
 ```
 
 1. **Sign in** with your API key.
@@ -43,11 +43,11 @@ java -jar qprotect-gui-2.0.0.jar
 ### Command line
 
 Save the [full default configuration](configuration/example-project.json) as `project.json`
-beside `qprotect-core-2.0.0.jar`. [Replace the sample paths and rules](configuration/getting-started.md#a-first-project),
+beside `qprotect-core-2.0.1.jar`. [Replace the sample paths and rules](configuration/getting-started.md#a-first-project),
 set your target Java version and enable the transformers you want. All 17 start disabled.
 
 ```sh
-java -jar qprotect-core-2.0.0.jar -c project.json
+java -jar qprotect-core-2.0.1.jar -c project.json
 ```
 
 Paste your API key if prompted. You can also use a project exported from the desktop app.

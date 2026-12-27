@@ -6,14 +6,14 @@
 
 For a new project, use the [full default configuration](configuration/example-project.json) or create one
 in the [desktop app](desktop.md). Existing projects can be opened as JSON or legacy TOML.
-The release number is **2.0.0**. Leave `schemaVersion` at `1`.
+When upgrading from 2.0.0 to **2.0.1**, keep your existing JSON project and leave `schemaVersion` at `1`.
 
 ### Convert an existing project
 
 Choose a destination different from the source. An existing JSON destination may be replaced.
 
 ```sh
-java -jar qprotect-core-2.0.0.jar --convert-config old.toml --config-output project.json
+java -jar qprotect-core-2.0.1.jar --convert-config old.toml --config-output project.json
 ```
 
 Review the result before the first run. Input and output lists become ordered pairs under
@@ -31,7 +31,7 @@ Review the result before the first run. Input and output lists become ordered pa
 Keep a copy of the original and run the update on an existing JSON file.
 
 ```sh
-java -jar qprotect-core-2.0.0.jar --update-config project.json
+java -jar qprotect-core-2.0.1.jar --update-config project.json
 ```
 
 qProtect fills missing settings and rewrites the file without comments. Objects merge

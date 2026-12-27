@@ -9,7 +9,7 @@ qProtect skipped earlier. The last completed step may be unrelated to the error.
 
 | Symptom | What to check |
 | --- | --- |
-| The GUI cannot find the core | Put `qprotect-core-2.0.0.jar` beside `qprotect-gui-2.0.0.jar` and keep both filenames unchanged. |
+| The GUI cannot find the core | Put `qprotect-core-2.0.1.jar` beside `qprotect-gui-2.0.1.jar` and keep both filenames unchanged. |
 | The GUI displays command-line help | Start the GUI JAR without arguments. |
 | Unsupported Java version | Check `java -version` in the same terminal. Use a 64-bit JDK 21. Changing `runtime.java` only changes the classpath used for your application. |
 | qProtect rejects my API key | [Copy the current key](desktop.md#sign-in-with-an-api-key) from your profile and try again. Regenerating a key invalidates the previous one. |

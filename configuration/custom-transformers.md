@@ -7,7 +7,7 @@ settings panel, save its options with the project and use the same configuration
 
 > **Build requirement**
 >
-> Use matching qProtect 2.0.0 core and GUI builds with local add-on support. The example
+> Use matching qProtect 2.0.1 core and GUI builds with local add-on support. The example
 > uses the 2.0.0 API from [qTechnologies Nexus](https://nexus.qtechnologies.dev/#browse/welcome).
 
 ## Install a JAR
@@ -97,7 +97,7 @@ check **Minimum length** and the exclusion for `plain()`, then select **Run**.
 Replace `/path/to` with the directory containing your qProtect core JAR.
 
 ```shell
-java -jar "/path/to/qprotect-core-2.0.0.jar" -c demo/defaults.json
+java -jar "/path/to/qprotect-core-2.0.1.jar" -c demo/defaults.json
 ```
 
 ### Verify the result

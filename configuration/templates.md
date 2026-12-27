@@ -76,7 +76,7 @@ It does not enable Flow or limit it to that inclusion list by itself. Use
 Export a local template from the GUI, or extract portable settings with the CLI:
 
 ```sh
-java -jar qprotect-core-2.0.0.jar --convert-config project.json --config-output template.json --template
+java -jar qprotect-core-2.0.1.jar --convert-config project.json --config-output template.json --template
 ```
 
 The project is left unchanged. The template uses the same transformer section names as a full
